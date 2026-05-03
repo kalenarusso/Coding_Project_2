@@ -4,7 +4,9 @@ let fetchProductsThen = () => {
 fetch("https://www.course-api.com/javascript-store-products")
     .then(response => response.json())
     .then(products => {
-        console.log('Fetched products:', products);
+        products.forEach(product => {
+            console.log('product.fields.name:', product.fields.name);
+        });
     })
     .catch(error => {
         console.error('Error fetching products:', error);
@@ -31,13 +33,13 @@ function displayProducts(products) {
 
     featuredProducts.forEach((product) => {
         const { name, price, image } = product.fields;
-        const imgageUrl = image[0].url;
+        const imageUrl = image[0].url;
 
-        const productCard = document.createElement('h1');
+        const productCard = document.createElement('div');
         productCard.classList.add('product-card');
 
         const img = document.createElement('img');
-        img.src = imgageUrl;
+        img.src = imageUrl;
         img.alt = name;
 
         const productName = document.createElement('h2');
@@ -47,7 +49,7 @@ function displayProducts(products) {
         priceTag.textContent = `$${price / 100}`;
 
         productCard.append(img, productName, priceTag);
-        document.getElementById('products-container').appendChild(productCard);
+        document.getElementById('product-container').appendChild(productCard);
     });
 };
 
